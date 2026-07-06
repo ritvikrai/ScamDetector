@@ -82,7 +82,7 @@ class AnalyzeSpeechUseCase @Inject constructor(
         }
         
         // Apply accumulated context
-        if (detectedTriggers.isNotEmpty()) {
+        if (detectedTriggers.isNotEmpty() || confidence > 0) {
             recentTriggers.addAll(detectedTriggers)
             accumulatedConfidence += confidence * 0.3f
         }
