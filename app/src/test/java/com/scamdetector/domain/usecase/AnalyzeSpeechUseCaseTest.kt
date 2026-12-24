@@ -158,4 +158,18 @@ class AnalyzeSpeechUseCaseTest {
         assertTrue(transcript.contains("First"))
         assertTrue(transcript.contains("Second"))
     }
+
+    @Test
+    fun `compound indicators increase confidence without primary triggers`() {
+        useCase.reset()
+        // "stay on the line" is a compound indicator with no primary triggers in this text
+        val result = useCase.analyze("please stay on the line sir")
+        
+        // Confidence should be > 0 because of the compound indicator
+        assertTrue(result.confidence > 0.0f)
+        
+        // If we say it again, accumulated confidence should carry over
+        val result2 = useCase.analyze("stay on the line")
+        assertTrue(result2.confidence > result.confidence)
+    }
 }
